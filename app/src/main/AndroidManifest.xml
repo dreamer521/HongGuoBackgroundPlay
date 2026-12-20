@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:name="io.github.hongguo.backgroundplay.HongGuoApplication"
+        android:allowBackup="false"
+        android:extractNativeLibs="false"
+        android:label="红果后台播放"
+        android:theme="@style/AppTheme">
+
+        <receiver
+            android:name="io.github.hongguo.backgroundplay.ToggleReceiver"
+            android:exported="true" />
+
+        <!-- XposedProvider is contributed by the io.github.libxposed:service AAR manifest. -->
+    </application>
+
+</manifest>

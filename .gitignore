@@ -1,0 +1,11 @@
+# Build outputs
+.gradle/
+build/
+app/build/
+*.iml
+.idea/
+local.properties
+
+# Local-only third-party decompilation dump and working artifacts
+analysis/jadx_full/
+*.idsig

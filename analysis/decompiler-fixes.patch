@@ -1,0 +1,1184 @@
+﻿git.exe : warning: in the working copy of 'hongguo_jadx_src/sources/io/github/hongguo/backgroundplay/ListenSmallWindowL
+ifecycle.java', LF will be replaced by CRLF the next time Git touches it
+所在位置 行:1 字符: 303
++ ... cation $ws; & git diff --no-index -- "hongguo_jadx_src/sources/io/git ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: in the... Git touches it:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+diff --git a/jadx-original/AdBlockHooks.java b/app/src/main/java/io/github/hongguo/backgroundplay/AdBlockHooks.java
+index 44c4229..0ba782a 100644
+--- a/jadx-original/AdBlockHooks.java
++++ b/app/src/main/java/io/github/hongguo/backgroundplay/AdBlockHooks.java
+@@ -42,24 +42,21 @@ final class AdBlockHooks {
+                     HookEntry.log("ad decision deopt unavailable=" + str2, e);
+                 }
+                 hookEntry.hook(declaredMethod).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.AdBlockHooks$$ExternalSyntheticLambda0
+-                    public final Object intercept(XposedInterface.Chain chain) {
++                    public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                         return AdBlockHooks.lambda$installGate$0(atomicBoolean, str2, chain);
+                     }
+                 });
+                 HookEntry.log("ad decision hook ready=" + str2);
+                 return 1;
+             } catch (ReflectiveOperationException e2) {
+-                e = e2;
+-                HookEntry.log("ad decision hook unavailable=" + str2, e);
++                HookEntry.log("ad decision hook unavailable=" + str2, e2);
+                 return 0;
+             }
+         } catch (LinkageError e3) {
+-            e = e3;
+-            HookEntry.log("ad decision hook unavailable=" + str2, e);
++            HookEntry.log("ad decision hook unavailable=" + str2, e3);
+             return 0;
+         } catch (RuntimeException e4) {
+-            e = e4;
+-            HookEntry.log("ad decision hook unavailable=" + str2, e);
++            HookEntry.log("ad decision hook unavailable=" + str2, e4);
+             return 0;
+         }
+     }
+diff --git a/jadx-original/AdConfigCopy.java b/app/src/main/java/io/github/hongguo/backgroundplay/AdConfigCopy.java
+index 29d915b..dc49b98 100644
+--- a/jadx-original/AdConfigCopy.java
++++ b/app/src/main/java/io/github/hongguo/backgroundplay/AdConfigCopy.java
+@@ -54,34 +54,23 @@ final class AdConfigCopy {
+         }
+     }
+ 
+-    /* JADX WARN: Multi-variable type inference failed */
+     static Plan shortSeries(Class<?> cls) {
+-        Object[] objArr = 0;
+-        Object[] objArr2 = 0;
+         try {
+             return new Plan(new Node(cls, "shortVideoAdEnable", new String[0]), null);
+         } catch (LinkageError | ReflectiveOperationException | RuntimeException e) {
+-            return new Plan(objArr2 == true ? 1 : 0, describe(e));
++            return new Plan(null, describe(e));
+         }
+     }
+ 
+-    /* JADX WARN: Multi-variable type inference failed */
+     static Plan series(Class<?> cls) {
+-        Object[] objArr = 0;
+-        Object[] objArr2 = 0;
+         try {
+             return new Plan(new Node(cls, "enableMultiSeriesFlowAd", new String[0]), null);
+         } catch (LinkageError | ReflectiveOperationException | RuntimeException e) {
+-            return new Plan(objArr2 == true ? 1 : 0, describe(e));
++            return new Plan(null, describe(e));
+         }
+     }
+ 
+-    /* JADX WARN: Multi-variable type inference failed */
+     static Plan sdk(Class<?> cls, Class<?> cls2, Class<?> cls3, Class<?> cls4, Class<?> cls5) {
+-        String str = null;
+-        Object[] objArr = 0;
+-        Object[] objArr2 = 0;
+-        Object[] objArr3 = 0;
+         try {
+             Node node = new Node(cls3, "shortVideoAdEnable", new String[0]);
+             Node node2 = new Node(cls4, "landscapeInsertAdEnable", new String[0]);
+@@ -92,9 +81,9 @@ final class AdConfigCopy {
+             Node node5 = new Node(cls, null, "seriesAdConfig", "adRerankConfig", "cepAdConfig", "adLLMConfig", "sifConfig", "horizontalVideoConfig", "videoParametersConfig", "commonAdConfig");
+             node5.child("commonAdConfig", node4);
+             node5.child("seriesAdConfig", node3);
+-            return new Plan(node5, str);
++            return new Plan(node5, null);
+         } catch (LinkageError | ReflectiveOperationException | RuntimeException e) {
+-            return new Plan(objArr2 == true ? 1 : 0, describe(e));
++            return new Plan(null, describe(e));
+         }
+     }
+ 
+diff --git a/jadx-original/BrandSplashAdHooks.java b/app/src/main/java/io/github/hongguo/backgroundplay/BrandSplashAdHooks.java
+index 8d31326..ec90f99 100644
+--- a/jadx-original/BrandSplashAdHooks.java
++++ b/app/src/main/java/io/github/hongguo/backgroundplay/BrandSplashAdHooks.java
+@@ -35,24 +35,21 @@ final class BrandSplashAdHooks {
+                     HookEntry.log("Brand splash deopt unavailable", e);
+                 }
+                 hookEntry.hook(declaredMethod).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.BrandSplashAdHooks$$ExternalSyntheticLambda0
+-                    public final Object intercept(XposedInterface.Chain chain) {
++                    public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                         return BrandSplashAdHooks.lambda$installGate$0(atomicBoolean, chain);
+                     }
+                 });
+                 HookEntry.log("Brand splash gate ready=ae3.a.checkAdAvailable(String,String)");
+                 return 1;
+             } catch (ReflectiveOperationException e2) {
+-                e = e2;
+-                HookEntry.log("Brand splash gate unavailable", e);
++                HookEntry.log("Brand splash gate unavailable", e2);
+                 return 0;
+             }
+         } catch (LinkageError e3) {
+-            e = e3;
+-            HookEntry.log("Brand splash gate unavailable", e);
++            HookEntry.log("Brand splash gate unavailable", e3);
+             return 0;
+         } catch (RuntimeException e4) {
+-            e = e4;
+-            HookEntry.log("Brand splash gate unavailable", e);
++            HookEntry.log("Brand splash gate unavailable", e4);
+             return 0;
+         }
+     }
+diff --git a/jadx-original/ComponentTrimHooks.java b/app/src/main/java/io/github/hongguo/backgroundplay/ComponentTrimHooks.java
+index d2629d6..7881f41 100644
+--- a/jadx-original/ComponentTrimHooks.java
++++ b/app/src/main/java/io/github/hongguo/backgroundplay/ComponentTrimHooks.java
+@@ -80,7 +80,7 @@ final class ComponentTrimHooks {
+                                 HookEntry.log("component trim: visibility deopt unavailable", e);
+                             }
+                             hookEntry.hook(declaredMethod).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.ComponentTrimHooks$$ExternalSyntheticLambda0
+-                                public final Object intercept(XposedInterface.Chain chain) {
++                                public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                                     return ComponentTrimHooks.lambda$install$0(chain);
+                                 }
+                             });
+@@ -131,19 +131,16 @@ final class ComponentTrimHooks {
+                             HookEntry.log("component trim installed host=" + packageName + " versionCode=verified; preserves navigation, all native right actions, episode, seek, danmaku rendering and timer");
+                             HookEntry.log("component trim skips reward overlays; no verified host view mapping");
+                         } catch (ReflectiveOperationException e2) {
+-                            e = e2;
+-                            HookEntry.log("component trim: visibility tracking unavailable; feature skipped", e);
++                            HookEntry.log("component trim: visibility tracking unavailable; feature skipped", e2);
+                             owner = null;
+                             INSTALLED.set(false);
+                         }
+                     } catch (LinkageError e3) {
+-                        e = e3;
+-                        HookEntry.log("component trim: visibility tracking unavailable; feature skipped", e);
++                        HookEntry.log("component trim: visibility tracking unavailable; feature skipped", e3);
+                         owner = null;
+                         INSTALLED.set(false);
+                     } catch (RuntimeException e4) {
+-                        e = e4;
+-                        HookEntry.log("component trim: visibility tracking unavailable; feature skipped", e);
++                        HookEntry.log("component trim: visibility tracking unavailable; feature skipped", e4);
+                         owner = null;
+                         INSTALLED.set(false);
+                     }
+@@ -242,7 +239,7 @@ final class ComponentTrimHooks {
+                     constructor.setAccessible(true);
+                     hookEntry.deoptimize(constructor);
+                     hookEntry.hook(constructor).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.ComponentTrimHooks$$ExternalSyntheticLambda1
+-                        public final Object intercept(XposedInterface.Chain chain) {
++                        public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                             return ComponentTrimHooks.lambda$installConstructionHooks$2(chain);
+                         }
+                     });
+@@ -524,7 +521,7 @@ final class ComponentTrimHooks {
+             ComponentTrimHooks.MAIN.post(new Runnable() { // from class: io.github.hongguo.backgroundplay.ComponentTrimHooks$RootBinding$$ExternalSyntheticLambda0
+                 @Override // java.lang.Runnable
+                 public final void run() {
+-                    this.f$0.m0x292e328();
++                    RootBinding.this.m0x292e328();
+                 }
+             });
+         }
+diff --git a/jadx-original/HookEntry.java b/app/src/main/java/io/github/hongguo/backgroundplay/HookEntry.java
+index e1e12e4..2744fa6 100644
+--- a/jadx-original/HookEntry.java
++++ b/app/src/main/java/io/github/hongguo/backgroundplay/HookEntry.java
+@@ -103,13 +103,13 @@ public final class HookEntry extends XposedModule {
+         Method[] methodArr = {Instrumentation.class.getDeclaredMethod("callActivityOnCreate", Activity.class, Bundle.class), Instrumentation.class.getDeclaredMethod("callActivityOnStart", Activity.class), Instrumentation.class.getDeclaredMethod("callActivityOnResume", Activity.class)};
+         for (int i = 0; i < 3; i++) {
+             hook(methodArr[i]).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.HookEntry$$ExternalSyntheticLambda2
+-                public final Object intercept(XposedInterface.Chain chain) {
++                public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                     return HookEntry.lambda$hookPauseDispatch$0(chain);
+                 }
+             });
+         }
+         hook(Instrumentation.class.getDeclaredMethod("callActivityOnPause", Activity.class)).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.HookEntry$$ExternalSyntheticLambda3
+-            public final Object intercept(XposedInterface.Chain chain) {
++            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                 return HookEntry.lambda$hookPauseDispatch$1(chain);
+             }
+         });
+@@ -142,8 +142,8 @@ public final class HookEntry extends XposedModule {
+ 
+     private void hookApplication() throws NoSuchMethodException {
+         hook(Application.class.getDeclaredMethod("attach", Context.class)).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.HookEntry$$ExternalSyntheticLambda0
+-            public final Object intercept(XposedInterface.Chain chain) {
+-                return this.f$0.m1x921ce7d9(chain);
++            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
++                return HookEntry.this.m1x921ce7d9(chain);
+             }
+         });
+         log("hooked Application.attach");
+@@ -449,19 +449,19 @@ public final class HookEntry extends XposedModule {
+ 
+     private boolean readEnabled() {
+         boolean zContains;
+-        boolean z;
++        boolean z = true;
+         try {
+             SharedPreferences sharedPreferences = appContext.getSharedPreferences("background_play_host", 0);
+             zContains = sharedPreferences.contains("enabled");
+             try {
+                 z = sharedPreferences.getBoolean("enabled", true);
+             } catch (RuntimeException e) {
+-                e = e;
+                 log("local background preference read failed", e);
+                 z = true;
+             }
+         } catch (RuntimeException e2) {
+-            e = e2;
++            log("local background preference read failed", e2);
++            z = true;
+             zContains = false;
+         }
+         try {
+@@ -577,12 +577,12 @@ public final class HookEntry extends XposedModule {
+             }
+             installEngineVolumeGuard(cls);
+             hook(cls.getDeclaredMethod("play", new Class[0])).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.HookEntry$$ExternalSyntheticLambda9
+-                public final Object intercept(XposedInterface.Chain chain) {
++                public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                     return HookEntry.lambda$hookVideoEngine$4(chain);
+                 }
+             });
+             hook(cls.getDeclaredMethod("pause", new Class[0])).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.HookEntry$$ExternalSyntheticLambda10
+-                public final Object intercept(XposedInterface.Chain chain) {
++                public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                     return HookEntry.lambda$hookVideoEngine$5(chain);
+                 }
+             });
+@@ -591,7 +591,7 @@ public final class HookEntry extends XposedModule {
+                 String str = strArr[i];
+                 try {
+                     hook(cls.getDeclaredMethod(str, new Class[0])).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.HookEntry$$ExternalSyntheticLambda1
+-                        public final Object intercept(XposedInterface.Chain chain) {
++                        public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                             return HookEntry.lambda$hookVideoEngine$6(chain);
+                         }
+                     });
+@@ -701,12 +701,12 @@ public final class HookEntry extends XposedModule {
+ 
+     private void hookSharedVideoEngine(Class<?> cls) throws NoSuchMethodException {
+         hook(cls.getDeclaredMethod("play", new Class[0])).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.HookEntry$$ExternalSyntheticLambda6
+-            public final Object intercept(XposedInterface.Chain chain) {
+-                return this.f$0.m2xd0d9200c(chain);
++            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
++                return HookEntry.this.m2xd0d9200c(chain);
+             }
+         });
+         hook(cls.getDeclaredMethod("pause", new Class[0])).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.HookEntry$$ExternalSyntheticLambda7
+-            public final Object intercept(XposedInterface.Chain chain) {
++            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                 return HookEntry.lambda$hookSharedVideoEngine$8(chain);
+             }
+         });
+@@ -753,7 +753,7 @@ public final class HookEntry extends XposedModule {
+             final String str = strArr[i];
+             try {
+                 hook(AudioTrack.class.getDeclaredMethod(str, new Class[0])).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.HookEntry$$ExternalSyntheticLambda8
+-                    public final Object intercept(XposedInterface.Chain chain) {
++                    public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                         return HookEntry.lambda$hookSharedAudioTrack$9(str, chain);
+                     }
+                 });
+@@ -788,7 +788,7 @@ public final class HookEntry extends XposedModule {
+         Method declaredMethod = cls.getDeclaredMethod("setVolume", Float.TYPE, Float.TYPE);
+         engineSetVolume = declaredMethod;
+         hook(declaredMethod).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.HookEntry$$ExternalSyntheticLambda5
+-            public final Object intercept(XposedInterface.Chain chain) {
++            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                 return HookEntry.lambda$installEngineVolumeGuard$10(chain);
+             }
+         });
+diff --git a/jadx-original/HostSettingsEntry.java b/app/src/main/java/io/github/hongguo/backgroundplay/HostSettingsEntry.java
+index 616ab57..2d14d3a 100644
+--- a/jadx-original/HostSettingsEntry.java
++++ b/app/src/main/java/io/github/hongguo/backgroundplay/HostSettingsEntry.java
+@@ -68,17 +68,17 @@ final class HostSettingsEntry {
+                 Method declaredMethod2 = cls.getDeclaredMethod("onResume", new Class[0]);
+                 Method declaredMethod3 = cls.getDeclaredMethod("onDestroy", new Class[0]);
+                 hookEntry.hook(declaredMethod).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.HostSettingsEntry$$ExternalSyntheticLambda0
+-                    public final Object intercept(XposedInterface.Chain chain) {
++                    public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                         return HostSettingsEntry.lambda$install$0(hookEntry, classLoader, chain);
+                     }
+                 });
+                 hookEntry.hook(declaredMethod2).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.HostSettingsEntry$$ExternalSyntheticLambda1
+-                    public final Object intercept(XposedInterface.Chain chain) {
++                    public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                         return HostSettingsEntry.lambda$install$1(hookEntry, classLoader, chain);
+                     }
+                 });
+                 hookEntry.hook(declaredMethod3).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.HostSettingsEntry$$ExternalSyntheticLambda2
+-                    public final Object intercept(XposedInterface.Chain chain) {
++                    public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                         return HostSettingsEntry.lambda$install$2(chain);
+                     }
+                 });
+@@ -132,7 +132,7 @@ final class HostSettingsEntry {
+             String str = strArr[i2];
+             try {
+                 hookEntry.hook(Class.forName(str, false, classLoader).getDeclaredMethod("onResume", new Class[0])).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.HostSettingsEntry$$ExternalSyntheticLambda3
+-                    public final Object intercept(XposedInterface.Chain chain) {
++                    public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                         return HostSettingsEntry.lambda$installSharedEntry$3(chain);
+                     }
+                 });
+@@ -277,12 +277,12 @@ final class HostSettingsEntry {
+         declaredField.setAccessible(true);
+         declaredConstructor.setAccessible(true);
+         hookEntry.hook(declaredMethod).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.HostSettingsEntry$$ExternalSyntheticLambda4
+-            public final Object intercept(XposedInterface.Chain chain) {
++            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                 return HostSettingsEntry.lambda$installKmpRow$6(declaredMethod2, cls5, declaredField, declaredConstructor, hookEntry, declaredMethod4, chain);
+             }
+         });
+         hookEntry.hook(declaredMethod3).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.HostSettingsEntry$$ExternalSyntheticLambda5
+-            public final Object intercept(XposedInterface.Chain chain) {
++            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                 return HostSettingsEntry.lambda$installKmpRow$7(hookEntry, chain);
+             }
+         });
+diff --git a/jadx-original/ListenBackgroundMenu.java b/app/src/main/java/io/github/hongguo/backgroundplay/ListenBackgroundMenu.java
+index 0462771..a4e3402 100644
+--- a/jadx-original/ListenBackgroundMenu.java
++++ b/app/src/main/java/io/github/hongguo/backgroundplay/ListenBackgroundMenu.java
+@@ -23,30 +23,28 @@ final class ListenBackgroundMenu {
+     private ListenBackgroundMenu() {
+     }
+ 
+-    static void install(HookEntry hookEntry, final ClassLoader classLoader, final Context context) throws ReflectiveOperationException {
++    static void install(HookEntry hookEntry, final ClassLoader classLoader, Context context) throws ReflectiveOperationException {
+         final Access access = new Access(classLoader);
+         Context applicationContext = context.getApplicationContext();
+-        if (applicationContext != null) {
+-            context = applicationContext;
+-        }
++        final Context resolvedContext = applicationContext != null ? applicationContext : context;
+         hookEntry.hook(access.assemble).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.ListenBackgroundMenu$$ExternalSyntheticLambda0
+-            public final Object intercept(XposedInterface.Chain chain) {
++            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                 return ListenBackgroundMenu.lambda$install$0(access, chain);
+             }
+         });
+         hookEntry.hook(access.displayText).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.ListenBackgroundMenu$$ExternalSyntheticLambda1
+-            public final Object intercept(XposedInterface.Chain chain) {
++            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                 return ListenBackgroundMenu.lambda$install$1(access, chain);
+             }
+         });
+         hookEntry.hook(access.openSecondary).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.ListenBackgroundMenu$$ExternalSyntheticLambda2
+-            public final Object intercept(XposedInterface.Chain chain) {
++            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                 return ListenBackgroundMenu.lambda$install$2(access, classLoader, chain);
+             }
+         });
+         hookEntry.hook(access.dispatch).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.ListenBackgroundMenu$$ExternalSyntheticLambda3
+-            public final Object intercept(XposedInterface.Chain chain) {
+-                return ListenBackgroundMenu.lambda$install$3(access, context, chain);
++            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
++                return ListenBackgroundMenu.lambda$install$3(access, resolvedContext, chain);
+             }
+         });
+         HookEntry.log("listen native background-play menu hooks installed");
+@@ -295,7 +293,7 @@ final class ListenBackgroundMenu {
+                 ((List) arrayList.get(0)).add(this.itemConstructor.newInstance(this.sourceConstructor.newInstance(this.scheduledStopKey), true, false, null, false, Collections.emptyList(), false, false, false, "", false));
+             }
+             Object objNewInstance = this.sourceConstructor.newInstance(this.switchKey);
+-            ((List) arrayList.get(0)).add(this.itemConstructor.newInstance(objNewInstance, Boolean.valueOf((boolean) r15), false, null, Boolean.valueOf(HookEntry.isBackgroundPlaybackEnabled()), Collections.emptyList(), false, false, false, "", false));
++            ((List) arrayList.get(0)).add(this.itemConstructor.newInstance(objNewInstance, Boolean.TRUE, false, null, Boolean.valueOf(HookEntry.isBackgroundPlaybackEnabled()), Collections.emptyList(), false, false, false, "", false));
+             Object objNewInstance2 = this.stateConstructor.newInstance(this.channels.get(obj), arrayList.get(0), arrayList.get(1), arrayList.get(2), arrayList.get(3), this.layout.get(obj));
+             ListenBackgroundMenu.mark(objNewInstance);
+             return objNewInstance2;
+diff --git a/jadx-original/ListenClearScreenParity.java b/app/src/main/java/io/github/hongguo/backgroundplay/ListenClearScreenParity.java
+index 4249d9a..23798f6 100644
+--- a/jadx-original/ListenClearScreenParity.java
++++ b/app/src/main/java/io/github/hongguo/backgroundplay/ListenClearScreenParity.java
+@@ -31,7 +31,7 @@ final class ListenClearScreenParity {
+     static void install(HookEntry hookEntry, ClassLoader classLoader) throws ReflectiveOperationException {
+         final Access access = new Access(classLoader);
+         hookEntry.hook(access.click).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.ListenClearScreenParity$$ExternalSyntheticLambda0
+-            public final Object intercept(XposedInterface.Chain chain) {
++            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                 return ListenClearScreenParity.lambda$install$0(access, chain);
+             }
+         });
+diff --git a/jadx-original/ListenCollectParity.java b/app/src/main/java/io/github/hongguo/backgroundplay/ListenCollectParity.java
+index f89e980..96dd6b2 100644
+--- a/jadx-original/ListenCollectParity.java
++++ b/app/src/main/java/io/github/hongguo/backgroundplay/ListenCollectParity.java
+@@ -29,13 +29,13 @@ final class ListenCollectParity {
+         method.setAccessible(true);
+         declaredMethod3.setAccessible(true);
+         hookEntry.hook(declaredMethod3).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.ListenCollectParity$$ExternalSyntheticLambda0
+-            public final Object intercept(XposedInterface.Chain chain) {
++            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                 return ListenCollectParity.lambda$install$0(chain);
+             }
+         });
+         hookEntry.deoptimize(declaredMethod);
+         hookEntry.hook(declaredMethod).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.ListenCollectParity$$ExternalSyntheticLambda1
+-            public final Object intercept(XposedInterface.Chain chain) {
++            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                 return ListenCollectParity.lambda$install$1(declaredMethod2, method, cls3, chain);
+             }
+         });
+diff --git a/jadx-original/ListenControlsUi.java b/app/src/main/java/io/github/hongguo/backgroundplay/ListenControlsUi.java
+index fa72020..c4b22c4 100644
+--- a/jadx-original/ListenControlsUi.java
++++ b/app/src/main/java/io/github/hongguo/backgroundplay/ListenControlsUi.java
+@@ -62,7 +62,7 @@ final class ListenControlsUi {
+         final Field declaredField = cls.getDeclaredField("f");
+         declaredField.setAccessible(true);
+         hookEntry.hook(declaredMethod).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.ListenControlsUi$$ExternalSyntheticLambda0
+-            public final Object intercept(XposedInterface.Chain chain) {
++            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                 return ListenControlsUi.lambda$install$0(declaredField, chain);
+             }
+         });
+diff --git a/jadx-original/ListenDanmakuParity.java b/app/src/main/java/io/github/hongguo/backgroundplay/ListenDanmakuParity.java
+index 603d43f..49ff270 100644
+--- a/jadx-original/ListenDanmakuParity.java
++++ b/app/src/main/java/io/github/hongguo/backgroundplay/ListenDanmakuParity.java
+@@ -43,7 +43,7 @@ final class ListenDanmakuParity {
+                 Method method4 = method(Class.forName(str, z, classLoader), "L7");
+                 if (method4.getReturnType() == Boolean.TYPE && !Modifier.isAbstract(method4.getModifiers()) && REGISTERED_GATES.add(method4)) {
+                     hookEntry.hook(method4).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.ListenDanmakuParity$$ExternalSyntheticLambda1
+-                        public final Object intercept(XposedInterface.Chain chain) {
++                        public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                             return ListenDanmakuParity.lambda$install$0(chain);
+                         }
+                     });
+@@ -59,7 +59,7 @@ final class ListenDanmakuParity {
+             throw new NoSuchMethodException("No concrete listening view gate");
+         }
+         hookEntry.hook(method3).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.ListenDanmakuParity$$ExternalSyntheticLambda2
+-            public final Object intercept(XposedInterface.Chain chain) {
++            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                 return ListenDanmakuParity.lambda$install$1(field, field2, method, method2, chain);
+             }
+         });
+@@ -86,7 +86,7 @@ final class ListenDanmakuParity {
+     }
+ 
+     static /* synthetic */ Object lambda$install$1(Field field, Field field2, Method method, Method method2, XposedInterface.Chain chain) throws Throwable {
+-        boolean zEquals;
++        boolean zEquals = false;
+         Object objInvoke = null;
+         try {
+             Object obj = field.get(chain.getThisObject());
+@@ -135,7 +135,7 @@ final class ListenDanmakuParity {
+             HookEntry.log("listen danmaku entrance deoptimization unavailable", e);
+         }
+         hookEntry.hook(method3).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.ListenDanmakuParity$$ExternalSyntheticLambda0
+-            public final Object intercept(XposedInterface.Chain chain) {
++            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                 return ListenDanmakuParity.lambda$installNativeEntrance$2(field, method, method2, field2, method4, chain);
+             }
+         });
+@@ -143,7 +143,7 @@ final class ListenDanmakuParity {
+     }
+ 
+     static /* synthetic */ Object lambda$installNativeEntrance$2(Field field, Method method, Method method2, Field field2, Method method3, XposedInterface.Chain chain) throws Throwable {
+-        boolean zEquals;
++        boolean zEquals = false;
+         Object obj;
+         Object objInvoke = null;
+         try {
+diff --git a/jadx-original/ListenDefaultRoute.java b/app/src/main/java/io/github/hongguo/backgroundplay/ListenDefaultRoute.java
+index 6dbca99..e84d85a 100644
+--- a/jadx-original/ListenDefaultRoute.java
++++ b/app/src/main/java/io/github/hongguo/backgroundplay/ListenDefaultRoute.java
+@@ -40,22 +40,22 @@ final class ListenDefaultRoute {
+             methodArr[i].setAccessible(true);
+         }
+         hookEntry.hook(declaredMethod).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.ListenDefaultRoute$$ExternalSyntheticLambda0
+-            public final Object intercept(XposedInterface.Chain chain) {
++            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                 return ListenDefaultRoute.lambda$install$0(chain);
+             }
+         });
+         hookEntry.hook(declaredMethod2).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.ListenDefaultRoute$$ExternalSyntheticLambda1
+-            public final Object intercept(XposedInterface.Chain chain) {
++            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                 return ListenDefaultRoute.lambda$install$1(chain);
+             }
+         });
+         hookEntry.hook(declaredMethod3).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.ListenDefaultRoute$$ExternalSyntheticLambda2
+-            public final Object intercept(XposedInterface.Chain chain) {
++            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                 return ListenDefaultRoute.lambda$install$2(chain);
+             }
+         });
+         hookEntry.hook(declaredMethod4).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.ListenDefaultRoute$$ExternalSyntheticLambda3
+-            public final Object intercept(XposedInterface.Chain chain) {
++            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                 return ListenDefaultRoute.lambda$install$3(method, cls4, method2, method3, chain);
+             }
+         });
+diff --git a/jadx-original/ListenFullscreenParity.java b/app/src/main/java/io/github/hongguo/backgroundplay/ListenFullscreenParity.java
+index c20d281..59046aa 100644
+--- a/jadx-original/ListenFullscreenParity.java
++++ b/app/src/main/java/io/github/hongguo/backgroundplay/ListenFullscreenParity.java
+@@ -39,24 +39,24 @@ final class ListenFullscreenParity {
+         method.setAccessible(true);
+         declaredMethod4.setAccessible(true);
+         hookEntry.hook(declaredMethod2).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.ListenFullscreenParity$$ExternalSyntheticLambda0
+-            public final Object intercept(XposedInterface.Chain chain) {
++            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                 return ListenFullscreenParity.lambda$install$0(chain);
+             }
+         });
+         hookEntry.deoptimize(declaredMethod);
+         hookEntry.hook(declaredMethod).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.ListenFullscreenParity$$ExternalSyntheticLambda1
+-            public final Object intercept(XposedInterface.Chain chain) {
++            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                 return ListenFullscreenParity.lambda$install$1(chain);
+             }
+         });
+         hookEntry.hook(declaredMethod4).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.ListenFullscreenParity$$ExternalSyntheticLambda2
+-            public final Object intercept(XposedInterface.Chain chain) {
++            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                 return ListenFullscreenParity.lambda$install$2(chain);
+             }
+         });
+         hookEntry.deoptimize(declaredMethod3);
+         hookEntry.hook(declaredMethod3).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.ListenFullscreenParity$$ExternalSyntheticLambda3
+-            public final Object intercept(XposedInterface.Chain chain) {
++            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                 return ListenFullscreenParity.lambda$install$3(cls, declaredField, method, cls5, chain);
+             }
+         });
+diff --git a/jadx-original/ListenMainUi.java b/app/src/main/java/io/github/hongguo/backgroundplay/ListenMainUi.java
+index 53f8a59..afd091d 100644
+--- a/jadx-original/ListenMainUi.java
++++ b/app/src/main/java/io/github/hongguo/backgroundplay/ListenMainUi.java
+@@ -34,7 +34,6 @@ final class ListenMainUi {
+     /* JADX WARN: Type inference failed for: r9v0 */
+     /* JADX WARN: Type inference failed for: r9v8 */
+     static void install(HookEntry hookEntry, ClassLoader classLoader) throws ReflectiveOperationException {
+-        Class<?> cls;
+         int i = 0;
+         Class<?> cls2 = Class.forName("wr4.g", false, classLoader);
+         Class<?> cls3 = Class.forName("wr4.i", false, classLoader);
+@@ -57,28 +56,20 @@ final class ListenMainUi {
+         int i3 = 0;
+         for (int i4 = 3; i2 < i4; i4 = 3) {
+             String str = strArr[i2];
+-            String[] strArr2 = strArr;
+             try {
+-                cls = cls7;
+-                try {
+-                    Method methodDeclared = declared(Class.forName(str, i, classLoader), "L7", new Class[i]);
+-                    if (methodDeclared.getReturnType() == Boolean.TYPE && !Modifier.isAbstract(methodDeclared.getModifiers()) && hashSet.add(methodDeclared)) {
+-                        hookEntry.hook(methodDeclared).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.ListenMainUi$$ExternalSyntheticLambda0
+-                            public final Object intercept(XposedInterface.Chain chain) {
+-                                return ListenMainUi.lambda$install$0(chain);
+-                            }
+-                        });
+-                        i3++;
+-                    }
+-                } catch (ClassNotFoundException | NoSuchMethodException unused) {
+-                    HookEntry.log("listen main UI optional fragment gate unavailable " + str);
++                Method methodDeclared = declared(Class.forName(str, false, classLoader), "L7", new Class[0]);
++                if (methodDeclared.getReturnType() == Boolean.TYPE && !Modifier.isAbstract(methodDeclared.getModifiers()) && hashSet.add(methodDeclared)) {
++                    hookEntry.hook(methodDeclared).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.ListenMainUi$$ExternalSyntheticLambda0
++                        public final Object intercept(XposedInterface.Chain chain) throws Throwable {
++                            return ListenMainUi.lambda$install$0(chain);
++                        }
++                    });
++                    i3++;
+                 }
+-            } catch (ClassNotFoundException | NoSuchMethodException unused2) {
+-                cls = cls7;
++            } catch (ClassNotFoundException | NoSuchMethodException unused) {
++                HookEntry.log("listen main UI optional fragment gate unavailable " + str);
+             }
+             i2++;
+-            strArr = strArr2;
+-            cls7 = cls;
+             i = 0;
+         }
+         Class<?> cls8 = cls7;
+@@ -87,21 +78,21 @@ final class ListenMainUi {
+         }
+         final ContextResolver contextResolver = new ContextResolver() { // from class: io.github.hongguo.backgroundplay.ListenMainUi$$ExternalSyntheticLambda1
+             @Override // io.github.hongguo.backgroundplay.ListenMainUi.ContextResolver
+-            public final Object controller(Object obj) {
++            public final Object controller(Object obj) throws ReflectiveOperationException {
+                 return ListenMainUi.lambda$install$1(field, field2, obj);
+             }
+         };
+         Objects.requireNonNull(field3);
+         ContextResolver contextResolver2 = new ContextResolver() { // from class: io.github.hongguo.backgroundplay.ListenMainUi$$ExternalSyntheticLambda2
+             @Override // io.github.hongguo.backgroundplay.ListenMainUi.ContextResolver
+-            public final Object controller(Object obj) {
++            public final Object controller(Object obj) throws ReflectiveOperationException {
+                 return field3.get(obj);
+             }
+         };
+         Objects.requireNonNull(field4);
+         ContextResolver contextResolver3 = new ContextResolver() { // from class: io.github.hongguo.backgroundplay.ListenMainUi$$ExternalSyntheticLambda2
+             @Override // io.github.hongguo.backgroundplay.ListenMainUi.ContextResolver
+-            public final Object controller(Object obj) {
++            public final Object controller(Object obj) throws ReflectiveOperationException {
+                 return field4.get(obj);
+             }
+         };
+@@ -116,7 +107,7 @@ final class ListenMainUi {
+         }
+         hookEntry.deoptimize(methodDeclared3);
+         hookEntry.hook(methodDeclared3).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.ListenMainUi$$ExternalSyntheticLambda3
+-            public final Object intercept(XposedInterface.Chain chain) {
++            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                 return ListenMainUi.lambda$install$2(contextResolver, method, method2, chain);
+             }
+         });
+@@ -132,7 +123,7 @@ final class ListenMainUi {
+         int i6 = 0;
+         for (int i7 = 4; i6 < i7; i7 = 4) {
+             String str2 = strArr3[i6];
+-            Class<?> cls10 = Class.forName(str2, i5, classLoader);
++            Class<?> cls10 = Class.forName(str2, false, classLoader);
+             hookVisual(hookEntry, declared(cls10, "O2", new Class[i5]), contextResolver3, method, method2, false);
+             if (!"r95.m1".equals(str2)) {
+                 hookVisual(hookEntry, declared(cls10, "Q2", new Class[0]), contextResolver3, method, method2, false);
+@@ -173,7 +164,7 @@ final class ListenMainUi {
+     private static void hookVisual(HookEntry hookEntry, Method method, final ContextResolver contextResolver, final Method method2, final Method method3, final boolean z) {
+         hookEntry.deoptimize(method);
+         hookEntry.hook(method).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.ListenMainUi$$ExternalSyntheticLambda4
+-            public final Object intercept(XposedInterface.Chain chain) {
++            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                 return ListenMainUi.lambda$hookVisual$3(contextResolver, method2, method3, z, chain);
+             }
+         });
+@@ -210,7 +201,7 @@ final class ListenMainUi {
+         Class<?> cls3 = Class.forName("com.dragon.read.component.shortvideo.api.docker.viewmamanager.BizArea", false, classLoader);
+         final int i = cls3.getField("areaId").getInt(cls3.getField("INTERACTION").get(null));
+         hookEntry.hook(methodDeclared).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.ListenMainUi$$ExternalSyntheticLambda5
+-            public final Object intercept(XposedInterface.Chain chain) {
++            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                 return ListenMainUi.lambda$installInteractionInset$4(contextResolver, method, method2, field, i, chain);
+             }
+         });
+@@ -251,7 +242,7 @@ final class ListenMainUi {
+             final Method method3 = methodArr[i];
+             hookEntry.deoptimize(method3);
+             hookEntry.hook(method3).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.ListenMainUi$$ExternalSyntheticLambda6
+-                public final Object intercept(XposedInterface.Chain chain) {
++                public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                     return ListenMainUi.lambda$installTitleProxy$5(methodDeclared, field, method3, method, method2, field2, chain);
+                 }
+             });
+@@ -291,13 +282,11 @@ final class ListenMainUi {
+                     }
+                     return null;
+                 } catch (RuntimeException e) {
+-                    e = e;
+                     reportFailure("listen main UI native title unavailable", e);
+                     return chain.proceed();
+                 }
+             } catch (ReflectiveOperationException e2) {
+-                e = e2;
+-                reportFailure("listen main UI native title unavailable", e);
++                reportFailure("listen main UI native title unavailable", e2);
+                 return chain.proceed();
+             }
+         } catch (ReflectiveOperationException | RuntimeException e3) {
+@@ -312,7 +301,7 @@ final class ListenMainUi {
+         final Method methodDeclared2 = declared(Class.forName("y85.l", false, classLoader), "c", Context.class);
+         final Method method3 = method(Class.forName("r95.b0", false, classLoader), "T", Integer.TYPE, Integer.TYPE, Integer.TYPE);
+         hookEntry.hook(methodDeclared).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.ListenMainUi$$ExternalSyntheticLambda7
+-            public final Object intercept(XposedInterface.Chain chain) {
++            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                 return ListenMainUi.lambda$installVideoFrameInset$6(contextResolver, method, method2, field, methodDeclared2, method3, chain);
+             }
+         });
+diff --git a/jadx-original/ListenQuickEntry.java b/app/src/main/java/io/github/hongguo/backgroundplay/ListenQuickEntry.java
+index 5181757..82aa45a 100644
+--- a/jadx-original/ListenQuickEntry.java
++++ b/app/src/main/java/io/github/hongguo/backgroundplay/ListenQuickEntry.java
+@@ -31,7 +31,7 @@ final class ListenQuickEntry {
+             Method method = methodArr[i];
+             method.setAccessible(true);
+             hookEntry.hook(method).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.ListenQuickEntry$$ExternalSyntheticLambda0
+-                public final Object intercept(XposedInterface.Chain chain) {
++                public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                     return ListenQuickEntry.lambda$install$0(access, chain);
+                 }
+             });
+diff --git a/jadx-original/ListenSmallWindowCloseParity.java b/app/src/main/java/io/github/hongguo/backgroundplay/ListenSmallWindowCloseParity.java
+index 73d8bc9..9414675 100644
+--- a/jadx-original/ListenSmallWindowCloseParity.java
++++ b/app/src/main/java/io/github/hongguo/backgroundplay/ListenSmallWindowCloseParity.java
+@@ -25,7 +25,7 @@ final class ListenSmallWindowCloseParity {
+         declaredMethod.setAccessible(true);
+         hookEntry.deoptimize(declaredMethod);
+         hookEntry.hook(declaredMethod).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.ListenSmallWindowCloseParity$$ExternalSyntheticLambda0
+-            public final Object intercept(XposedInterface.Chain chain) {
++            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                 return ListenSmallWindowCloseParity.lambda$install$0(chain);
+             }
+         });
+diff --git a/jadx-original/ListenSmallWindowLifecycle.java b/app/src/main/java/io/github/hongguo/backgroundplay/ListenSmallWindowLifecycle.java
+index 74fe8be..9bcdf1e 100644
+--- a/jadx-original/ListenSmallWindowLifecycle.java
++++ b/app/src/main/java/io/github/hongguo/backgroundplay/ListenSmallWindowLifecycle.java
+@@ -20,7 +20,7 @@ final class ListenSmallWindowLifecycle {
+         final Access access = new Access(classLoader);
+         hookEntry.deoptimize(access.callback);
+         hookEntry.hook(access.callback).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.ListenSmallWindowLifecycle$$ExternalSyntheticLambda0
+-            public final Object intercept(XposedInterface.Chain chain) {
++            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                 return ListenSmallWindowLifecycle.lambda$install$0(access, chain);
+             }
+         });
+@@ -38,8 +38,8 @@ final class ListenSmallWindowLifecycle {
+  binds: [B:25:0x005b, B:26:0x005d, B:8:0x0027, B:10:0x0031, B:12:0x0041] A[DONT_GENERATE, DONT_INLINE]
+   0x0062: PHI (r4v3 boolean) = (r4v1 boolean), (r4v1 boolean), (r4v9 boolean), (r4v9 boolean), (r4v9 boolean) binds: [B:25:0x005b, B:26:0x005d, B:8:0x0027, B:10:0x0031, B:12:0x0041] A[DONT_GENERATE, DONT_INLINE]] */
+     static /* synthetic */ Object lambda$install$0(Access access, XposedInterface.Chain chain) throws Throwable {
+-        boolean z;
+-        boolean z2;
++        boolean z = false;
++        boolean z2 = false;
+         Object obj = null;
+         try {
+             obj = access.listenerFragment.get(chain.getThisObject());
+@@ -60,20 +60,17 @@ final class ListenSmallWindowLifecycle {
+                             z2 = true;
+                         }
+                     } catch (ReflectiveOperationException e) {
+-                        e = e;
+                         if (REPORTED_FAILURE.compareAndSet(false, true)) {
+                             HookEntry.log("listen native floating-window lifecycle preparation failed", e);
+                         }
+                     } catch (RuntimeException e2) {
+-                        e = e2;
+                         if (REPORTED_FAILURE.compareAndSet(false, true)) {
+-                            HookEntry.log("listen native floating-window lifecycle preparation failed", e);
++                            HookEntry.log("listen native floating-window lifecycle preparation failed", e2);
+                         }
+                     }
+                 }
+             }
+         } catch (ReflectiveOperationException | RuntimeException e3) {
+-            e = e3;
+             z = false;
+         }
+         if (!z2) {
+diff --git a/jadx-original/ListenSmallWindowParity.java b/app/src/main/java/io/github/hongguo/backgroundplay/ListenSmallWindowParity.java
+index 7149ec6..d287fbc 100644
+--- a/jadx-original/ListenSmallWindowParity.java
++++ b/app/src/main/java/io/github/hongguo/backgroundplay/ListenSmallWindowParity.java
+@@ -21,7 +21,7 @@ final class ListenSmallWindowParity {
+     static void install(HookEntry hookEntry, ClassLoader classLoader) throws ReflectiveOperationException {
+         final Access access = new Access(classLoader);
+         hookEntry.hook(access.assemble).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.ListenSmallWindowParity$$ExternalSyntheticLambda0
+-            public final Object intercept(XposedInterface.Chain chain) {
++            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                 return ListenSmallWindowParity.lambda$install$0(access, chain);
+             }
+         });
+diff --git a/jadx-original/ListenTimerParity.java b/app/src/main/java/io/github/hongguo/backgroundplay/ListenTimerParity.java
+index 17ec39f..da51ed4 100644
+--- a/jadx-original/ListenTimerParity.java
++++ b/app/src/main/java/io/github/hongguo/backgroundplay/ListenTimerParity.java
+@@ -74,7 +74,7 @@ final class ListenTimerParity {
+                 Class<?> cls11 = Class.forName("kotlin.jvm.functions.Function0", false, classLoader);
+                 Object objNewProxyInstance = Proxy.newProxyInstance(classLoader, new Class[]{cls11}, new InvocationHandler() { // from class: io.github.hongguo.backgroundplay.ListenTimerParity$$ExternalSyntheticLambda2
+                     @Override // java.lang.reflect.InvocationHandler
+-                    public final Object invoke(Object obj2, Method method2, Object[] objArr) {
++                    public final Object invoke(Object obj2, Method method2, Object[] objArr) throws Throwable {
+                         return ListenTimerParity.lambda$openNativeListenTimer$0(objInvoke, classLoader, obj2, method2, objArr);
+                     }
+                 });
+@@ -123,7 +123,7 @@ final class ListenTimerParity {
+         Executable[] executableArr = {cls2.getDeclaredMethod("f", cls), cls3.getDeclaredMethod("f", Class.forName(cls3.getName() + "$d", false, classLoader), cls, Boolean.TYPE, Boolean.TYPE)};
+         for (int i = 0; i < 2; i++) {
+             hookEntry.hook(executableArr[i]).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.ListenTimerParity$$ExternalSyntheticLambda0
+-                public final Object intercept(XposedInterface.Chain chain) {
++                public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                     return ListenTimerParity.lambda$install$1(chain);
+                 }
+             });
+@@ -141,7 +141,7 @@ final class ListenTimerParity {
+         }
+         hookEntry.deoptimize(declaredMethod2);
+         hookEntry.hook(declaredMethod).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.ListenTimerParity$$ExternalSyntheticLambda1
+-            public final Object intercept(XposedInterface.Chain chain) {
++            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                 return ListenTimerParity.lambda$install$2(field2, field, field3, chain);
+             }
+         });
+@@ -215,5 +215,6 @@ final class ListenTimerParity {
+         } catch (ReflectiveOperationException | RuntimeException e) {
+             HookEntry.log("listen timer: native layout could not be adapted", e);
+         }
++        return objProceed;
+     }
+ }
+diff --git a/jadx-original/ListenVideoPositionParity.java b/app/src/main/java/io/github/hongguo/backgroundplay/ListenVideoPositionParity.java
+index 2d6ceb4..424f6dc 100644
+--- a/jadx-original/ListenVideoPositionParity.java
++++ b/app/src/main/java/io/github/hongguo/backgroundplay/ListenVideoPositionParity.java
+@@ -49,12 +49,12 @@ final class ListenVideoPositionParity {
+         declaredMethod2.setAccessible(true);
+         declaredMethod3.setAccessible(true);
+         hookEntry.hook(declaredMethod2).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.ListenVideoPositionParity$$ExternalSyntheticLambda0
+-            public final Object intercept(XposedInterface.Chain chain) {
++            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                 return ListenVideoPositionParity.lambda$install$0(field2, method, method2, field, declaredMethod, method3, chain);
+             }
+         });
+         hookEntry.hook(declaredMethod3).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.ListenVideoPositionParity$$ExternalSyntheticLambda1
+-            public final Object intercept(XposedInterface.Chain chain) {
++            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                 return ListenVideoPositionParity.lambda$install$1(field2, method, method2, field, declaredMethod, method3, chain);
+             }
+         });
+diff --git a/jadx-original/NativeTimerDiagnostics.java b/app/src/main/java/io/github/hongguo/backgroundplay/NativeTimerDiagnostics.java
+index 01f9797..2824940 100644
+--- a/jadx-original/NativeTimerDiagnostics.java
++++ b/app/src/main/java/io/github/hongguo/backgroundplay/NativeTimerDiagnostics.java
+@@ -61,7 +61,7 @@ final class NativeTimerDiagnostics {
+             final AtomicInteger atomicInteger = new AtomicInteger();
+             hookEntry.deoptimize(declaredMethod);
+             hookEntry.hook(declaredMethod).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.NativeTimerDiagnostics$$ExternalSyntheticLambda0
+-                public final Object intercept(XposedInterface.Chain chain) {
++                public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                     return NativeTimerDiagnostics.lambda$observe$0(atomicInteger, reader, str3, chain);
+                 }
+             });
+diff --git a/jadx-original/PlaybackOwnerBinding.java b/app/src/main/java/io/github/hongguo/backgroundplay/PlaybackOwnerBinding.java
+index 9a49e09..668ea9f 100644
+--- a/jadx-original/PlaybackOwnerBinding.java
++++ b/app/src/main/java/io/github/hongguo/backgroundplay/PlaybackOwnerBinding.java
+@@ -40,10 +40,10 @@ final class PlaybackOwnerBinding {
+             i++;
+         }
+         method.setAccessible(true);
+-        Executable declaredMethod = cls.getDeclaredMethod("v", cls2);
+-        Executable declaredMethod2 = cls.getDeclaredMethod("o", Context.class);
+-        Executable declaredMethod3 = cls.getDeclaredMethod("a0", FrameLayout.class, Integer.TYPE, cls4);
+-        Executable declaredMethod4 = cls.getDeclaredMethod("P", FrameLayout.class, cls5, Boolean.TYPE, Boolean.TYPE, Boolean.TYPE, Integer.class);
++        Method declaredMethod = cls.getDeclaredMethod("v", cls2);
++        Method declaredMethod2 = cls.getDeclaredMethod("o", Context.class);
++        Method declaredMethod3 = cls.getDeclaredMethod("a0", FrameLayout.class, Integer.TYPE, cls4);
++        Method declaredMethod4 = cls.getDeclaredMethod("P", FrameLayout.class, cls5, Boolean.TYPE, Boolean.TYPE, Boolean.TYPE, Integer.class);
+         Method[] methodArr = {declaredMethod, declaredMethod2, declaredMethod3, declaredMethod4};
+         int i3 = 0;
+         for (int i4 = 4; i3 < i4; i4 = 4) {
+@@ -56,19 +56,19 @@ final class PlaybackOwnerBinding {
+             i3++;
+         }
+         hookEntry.hook(declaredMethod).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.PlaybackOwnerBinding$$ExternalSyntheticLambda0
+-            public final Object intercept(XposedInterface.Chain chain) {
++            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                 return PlaybackOwnerBinding.lambda$install$0(cls3, declaredField2, declaredField3, method, declaredField, chain);
+             }
+         });
+         hookEntry.hook(declaredMethod2).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.PlaybackOwnerBinding$$ExternalSyntheticLambda1
+-            public final Object intercept(XposedInterface.Chain chain) {
++            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                 return PlaybackOwnerBinding.lambda$install$1(declaredField, chain);
+             }
+         });
+         Executable[] executableArr = {declaredMethod3, declaredMethod4};
+         for (int i5 = 0; i5 < 2; i5++) {
+             hookEntry.hook(executableArr[i5]).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.PlaybackOwnerBinding$$ExternalSyntheticLambda2
+-                public final Object intercept(XposedInterface.Chain chain) {
++                public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                     return PlaybackOwnerBinding.lambda$install$2(declaredField, chain);
+                 }
+             });
+diff --git a/jadx-original/R.java b/hongguo_jadx_src/sources/io/github/hongguo/backgroundplay/R.java
+deleted file mode 100644
+index 8062001..0000000
+--- a/jadx-original/R.java
++++ /dev/null
+@@ -1,22 +0,0 @@
+-package io.github.hongguo.backgroundplay;
+-
+-/* JADX INFO: loaded from: classes.dex */
+-public final class R {
+-
+-    public static final class style {
+-        public static int AppTheme = 0x7f010000;
+-
+-        private style() {
+-        }
+-    }
+-
+-    public static final class xml {
+-        public static int xposed_init = 0x7f020000;
+-
+-        private xml() {
+-        }
+-    }
+-
+-    private R() {
+-    }
+-}
+diff --git a/jadx-original/SdkAdConfigHooks.java b/app/src/main/java/io/github/hongguo/backgroundplay/SdkAdConfigHooks.java
+index 0fd4243..e6cc737 100644
+--- a/jadx-original/SdkAdConfigHooks.java
++++ b/app/src/main/java/io/github/hongguo/backgroundplay/SdkAdConfigHooks.java
+@@ -56,24 +56,21 @@ final class SdkAdConfigHooks {
+                     HookEntry.log("SDK ad config deopt unavailable=" + str2, e);
+                 }
+                 hookEntry.hook(declaredMethod).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.SdkAdConfigHooks$$ExternalSyntheticLambda0
+-                    public final Object intercept(XposedInterface.Chain chain) {
++                    public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                         return SdkAdConfigHooks.lambda$installGetter$0(planSeries, atomicInteger, str2, chain);
+                     }
+                 });
+                 HookEntry.log("SDK ad config getter ready=" + str2 + " -> " + str3);
+                 return 1;
+             } catch (ReflectiveOperationException e2) {
+-                e = e2;
+-                HookEntry.log("SDK ad config getter unavailable=" + str2, e);
++                HookEntry.log("SDK ad config getter unavailable=" + str2, e2);
+                 return 0;
+             }
+         } catch (LinkageError e3) {
+-            e = e3;
+-            HookEntry.log("SDK ad config getter unavailable=" + str2, e);
++            HookEntry.log("SDK ad config getter unavailable=" + str2, e3);
+             return 0;
+         } catch (RuntimeException e4) {
+-            e = e4;
+-            HookEntry.log("SDK ad config getter unavailable=" + str2, e);
++            HookEntry.log("SDK ad config getter unavailable=" + str2, e4);
+             return 0;
+         }
+     }
+diff --git a/jadx-original/SmallWindowDiagnostics.java b/app/src/main/java/io/github/hongguo/backgroundplay/SmallWindowDiagnostics.java
+index c77775f..a4af928 100644
+--- a/jadx-original/SmallWindowDiagnostics.java
++++ b/app/src/main/java/io/github/hongguo/backgroundplay/SmallWindowDiagnostics.java
+@@ -84,7 +84,7 @@ final class SmallWindowDiagnostics {
+                     method.setAccessible(true);
+                     hookEntry.deoptimize(method);
+                     hookEntry.hook(method).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.SmallWindowDiagnostics$$ExternalSyntheticLambda5
+-                        public final Object intercept(XposedInterface.Chain chain) {
++                        public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                             return SmallWindowDiagnostics.lambda$install$0(cls, method, chain);
+                         }
+                     });
+@@ -108,7 +108,7 @@ final class SmallWindowDiagnostics {
+                     method2.setAccessible(true);
+                     hookEntry.deoptimize(method2);
+                     hookEntry.hook(method2).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.SmallWindowDiagnostics$$ExternalSyntheticLambda6
+-                        public final Object intercept(XposedInterface.Chain chain) {
++                        public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                             return SmallWindowDiagnostics.lambda$install$1(cls5, method2, chain);
+                         }
+                     });
+@@ -131,11 +131,11 @@ final class SmallWindowDiagnostics {
+         int i9 = 0;
+         while (i9 < i6) {
+             String[] strArr5 = strArr2[i9];
+-            final Method declaredMethod = Class.forName(strArr5[i8], i8, classLoader).getDeclaredMethod(strArr5[1], new Class[i8]);
++            final Method declaredMethod = Class.forName(strArr5[0], false, classLoader).getDeclaredMethod(strArr5[1], new Class[0]);
+             declaredMethod.setAccessible(true);
+             hookEntry.deoptimize(declaredMethod);
+             hookEntry.hook(declaredMethod).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.SmallWindowDiagnostics$$ExternalSyntheticLambda7
+-                public final Object intercept(XposedInterface.Chain chain) {
++                public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                     return SmallWindowDiagnostics.lambda$install$2(declaredMethod, chain);
+                 }
+             });
+@@ -147,7 +147,7 @@ final class SmallWindowDiagnostics {
+         declaredMethod2.setAccessible(true);
+         hookEntry.deoptimize(declaredMethod2);
+         hookEntry.hook(declaredMethod2).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.SmallWindowDiagnostics$$ExternalSyntheticLambda8
+-            public final Object intercept(XposedInterface.Chain chain) {
++            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                 return SmallWindowDiagnostics.lambda$install$3(chain);
+             }
+         });
+@@ -204,7 +204,7 @@ final class SmallWindowDiagnostics {
+                 declaredMethod.setAccessible(true);
+                 hookEntry.deoptimize(declaredMethod);
+                 hookEntry.hook(declaredMethod).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.SmallWindowDiagnostics$$ExternalSyntheticLambda0
+-                    public final Object intercept(XposedInterface.Chain chain) {
++                    public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                         return SmallWindowDiagnostics.lambda$installAudioTrackVolumes$5(str, chain);
+                     }
+                 });
+@@ -243,7 +243,7 @@ final class SmallWindowDiagnostics {
+             declaredMethod.setAccessible(true);
+             hookEntry.deoptimize(declaredMethod);
+             hookEntry.hook(declaredMethod).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.SmallWindowDiagnostics$$ExternalSyntheticLambda10
+-                public final Object intercept(XposedInterface.Chain chain) {
++                public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                     return SmallWindowDiagnostics.lambda$installPlayerMultiplierObservation$7(chain);
+                 }
+             });
+@@ -277,7 +277,7 @@ final class SmallWindowDiagnostics {
+             declaredMethod.setAccessible(true);
+             hookEntry.deoptimize(declaredMethod);
+             hookEntry.hook(declaredMethod).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.SmallWindowDiagnostics$$ExternalSyntheticLambda2
+-                public final Object intercept(XposedInterface.Chain chain) {
++                public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                     return SmallWindowDiagnostics.lambda$installPlayerVolumeObservation$9(chain);
+                 }
+             });
+@@ -362,7 +362,7 @@ final class SmallWindowDiagnostics {
+             final Handler handler = new Handler(Looper.getMainLooper());
+             hookEntry.deoptimize(declaredMethod);
+             hookEntry.hook(declaredMethod).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.SmallWindowDiagnostics$$ExternalSyntheticLambda11
+-                public final Object intercept(XposedInterface.Chain chain) {
++                public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                     return SmallWindowDiagnostics.lambda$installPlaybackSnapshots$12(handler, field, chain);
+                 }
+             });
+diff --git a/jadx-original/VipUnlockHooks.java b/app/src/main/java/io/github/hongguo/backgroundplay/VipUnlockHooks.java
+index 5ec8e2d..d3346a5 100644
+--- a/jadx-original/VipUnlockHooks.java
++++ b/app/src/main/java/io/github/hongguo/backgroundplay/VipUnlockHooks.java
+@@ -77,7 +77,7 @@ final class VipUnlockHooks {
+             if (parameterTypes.length == 8 && parameterTypes[0] == String.class && parameterTypes[1] == String.class && parameterTypes[2] == String.class && parameterTypes[3] == Boolean.TYPE && parameterTypes[4] == Boolean.TYPE && parameterTypes[5] == Integer.TYPE && parameterTypes[6] == Boolean.TYPE) {
+                 constructor.setAccessible(true);
+                 hookEntry.hook(constructor).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.VipUnlockHooks$$ExternalSyntheticLambda32
+-                    public final Object intercept(XposedInterface.Chain chain) {
++                    public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                         return VipUnlockHooks.lambda$hookVipInfoModel$5(objFieldValue, chain);
+                     }
+                 });
+@@ -120,7 +120,7 @@ final class VipUnlockHooks {
+                         @Override // io.github.hongguo.backgroundplay.VipUnlockHooks.ThrowingRunnable
+                         public final void run() {
+                             hookEntry.hook(method).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.VipUnlockHooks$$ExternalSyntheticLambda22
+-                                public final Object intercept(XposedInterface.Chain chain) {
++                                public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                                     return VipUnlockHooks.lambda$hookPrivilegeManager$6(chain);
+                                 }
+                             });
+@@ -136,7 +136,7 @@ final class VipUnlockHooks {
+                     @Override // io.github.hongguo.backgroundplay.VipUnlockHooks.ThrowingRunnable
+                     public final void run() {
+                         hookEntry.hook(method2).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.VipUnlockHooks$$ExternalSyntheticLambda11
+-                            public final Object intercept(XposedInterface.Chain chain) {
++                            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                                 return VipUnlockHooks.lambda$hookPrivilegeManager$8(chain);
+                             }
+                         });
+@@ -151,7 +151,7 @@ final class VipUnlockHooks {
+                     @Override // io.github.hongguo.backgroundplay.VipUnlockHooks.ThrowingRunnable
+                     public final void run() {
+                         hookEntry.hook(method3).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.VipUnlockHooks$$ExternalSyntheticLambda16
+-                            public final Object intercept(XposedInterface.Chain chain) {
++                            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                                 return VipUnlockHooks.lambda$hookPrivilegeManager$10(chain);
+                             }
+                         });
+@@ -166,7 +166,7 @@ final class VipUnlockHooks {
+                     @Override // io.github.hongguo.backgroundplay.VipUnlockHooks.ThrowingRunnable
+                     public final void run() {
+                         hookEntry.hook(method4).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.VipUnlockHooks$$ExternalSyntheticLambda1
+-                            public final Object intercept(XposedInterface.Chain chain) {
++                            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                                 return VipUnlockHooks.lambda$hookPrivilegeManager$12(chain);
+                             }
+                         });
+@@ -181,7 +181,7 @@ final class VipUnlockHooks {
+                     @Override // io.github.hongguo.backgroundplay.VipUnlockHooks.ThrowingRunnable
+                     public final void run() {
+                         hookEntry.hook(method5).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.VipUnlockHooks$$ExternalSyntheticLambda9
+-                            public final Object intercept(XposedInterface.Chain chain) {
++                            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                                 return VipUnlockHooks.lambda$hookPrivilegeManager$14(classLoader, chain);
+                             }
+                         });
+@@ -196,7 +196,7 @@ final class VipUnlockHooks {
+                     @Override // io.github.hongguo.backgroundplay.VipUnlockHooks.ThrowingRunnable
+                     public final void run() {
+                         hookEntry.hook(method6).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.VipUnlockHooks$$ExternalSyntheticLambda0
+-                            public final Object intercept(XposedInterface.Chain chain) {
++                            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                                 return VipUnlockHooks.lambda$hookPrivilegeManager$16(classLoader, chain);
+                             }
+                         });
+@@ -212,7 +212,7 @@ final class VipUnlockHooks {
+                     @Override // io.github.hongguo.backgroundplay.VipUnlockHooks.ThrowingRunnable
+                     public final void run() {
+                         hookEntry.hook(method7).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.VipUnlockHooks$$ExternalSyntheticLambda29
+-                            public final Object intercept(XposedInterface.Chain chain) {
++                            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                                 return VipUnlockHooks.lambda$hookPrivilegeManager$18(chain);
+                             }
+                         });
+@@ -226,7 +226,7 @@ final class VipUnlockHooks {
+                 @Override // io.github.hongguo.backgroundplay.VipUnlockHooks.ThrowingRunnable
+                 public final void run() {
+                     hookEntry.hook(constructor).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.VipUnlockHooks$$ExternalSyntheticLambda35
+-                        public final Object intercept(XposedInterface.Chain chain) {
++                        public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                             return VipUnlockHooks.lambda$hookPrivilegeManager$20(chain);
+                         }
+                     });
+@@ -240,7 +240,7 @@ final class VipUnlockHooks {
+                     @Override // io.github.hongguo.backgroundplay.VipUnlockHooks.ThrowingRunnable
+                     public final void run() {
+                         hookEntry.hook(method8).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.VipUnlockHooks$$ExternalSyntheticLambda36
+-                            public final Object intercept(XposedInterface.Chain chain) {
++                            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                                 return VipUnlockHooks.lambda$hookPrivilegeManager$22(chain);
+                             }
+                         });
+@@ -327,7 +327,7 @@ final class VipUnlockHooks {
+                     @Override // io.github.hongguo.backgroundplay.VipUnlockHooks.ThrowingRunnable
+                     public final void run() {
+                         hookEntry.hook(method).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.VipUnlockHooks$$ExternalSyntheticLambda18
+-                            public final Object intercept(XposedInterface.Chain chain) {
++                            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                                 return VipUnlockHooks.lambda$hookAcctManager$24(classLoader, chain);
+                             }
+                         });
+@@ -340,7 +340,7 @@ final class VipUnlockHooks {
+                     @Override // io.github.hongguo.backgroundplay.VipUnlockHooks.ThrowingRunnable
+                     public final void run() {
+                         hookEntry.hook(method).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.VipUnlockHooks$$ExternalSyntheticLambda3
+-                            public final Object intercept(XposedInterface.Chain chain) {
++                            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                                 return VipUnlockHooks.lambda$hookAcctManager$26(classLoader, chain);
+                             }
+                         });
+@@ -381,7 +381,7 @@ final class VipUnlockHooks {
+                     @Override // io.github.hongguo.backgroundplay.VipUnlockHooks.ThrowingRunnable
+                     public final void run() {
+                         hookEntry.hook(method).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.VipUnlockHooks$$ExternalSyntheticLambda5
+-                            public final Object intercept(XposedInterface.Chain chain) {
++                            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                                 return VipUnlockHooks.lambda$hookNsVipImpl$28(chain);
+                             }
+                         });
+@@ -409,7 +409,7 @@ final class VipUnlockHooks {
+                         @Override // io.github.hongguo.backgroundplay.VipUnlockHooks.ThrowingRunnable
+                         public final void run() {
+                             hookEntry.hook(method).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.VipUnlockHooks$$ExternalSyntheticLambda33
+-                                public final Object intercept(XposedInterface.Chain chain) {
++                                public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                                     return VipUnlockHooks.lambda$hookPrivilegeInfoModel$30(chain);
+                                 }
+                             });
+@@ -422,7 +422,7 @@ final class VipUnlockHooks {
+                         @Override // io.github.hongguo.backgroundplay.VipUnlockHooks.ThrowingRunnable
+                         public final void run() {
+                             hookEntry.hook(method).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.VipUnlockHooks$$ExternalSyntheticLambda8
+-                                public final Object intercept(XposedInterface.Chain chain) {
++                                public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                                     return VipUnlockHooks.lambda$hookPrivilegeInfoModel$32(chain);
+                                 }
+                             });
+@@ -626,7 +626,7 @@ final class VipUnlockHooks {
+                     @Override // io.github.hongguo.backgroundplay.VipUnlockHooks.ThrowingRunnable
+                     public final void run() {
+                         hookEntry.hook(method).intercept(new XposedInterface.Hooker() { // from class: io.github.hongguo.backgroundplay.VipUnlockHooks$$ExternalSyntheticLambda17
+-                            public final Object intercept(XposedInterface.Chain chain) {
++                            public final Object intercept(XposedInterface.Chain chain) throws Throwable {
+                                 return VipUnlockHooks.lambda$hookBoolean$35(z, chain);
+                             }
+                         });

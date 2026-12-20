@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:versionCode="31"
+    android:versionName="1.1.12-multihost"
+    android:compileSdkVersion="36"
+    android:compileSdkVersionCodename="16"
+    package="io.github.hongguo.backgroundplay"
+    platformBuildVersionCode="36"
+    platformBuildVersionName="16">
+    <uses-sdk
+        android:minSdkVersion="26"
+        android:targetSdkVersion="28"/>
+    <application
+        android:theme="@style/AppTheme"
+        android:label="红果后台播放"
+        android:name="io.github.hongguo.backgroundplay.HongGuoApplication"
+        android:allowBackup="false"
+        android:extractNativeLibs="false">
+        <receiver
+            android:name="io.github.hongguo.backgroundplay.ToggleReceiver"
+            android:exported="true"/>
+        <provider
+            android:name="io.github.libxposed.service.XposedProvider"
+            android:exported="true"
+            android:authorities="io.github.hongguo.backgroundplay.XposedService"/>
+    </application>
+</manifest>
