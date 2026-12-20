@@ -98,7 +98,18 @@ final class PlaybackOwnership {
                 return new Decision(false, null, "retired");
             }
             if (obj2 == null && obj3 != null && this.currentEngine != null) {
-                return new Decision(false, null, "unbound");
+                Object currentOwner = ownerOf(this.currentEngine);
+                if (currentOwner == null || currentOwner == obj3) {
+                    return new Decision(false, null, "unbound");
+                }
+                // The previous engine still belongs to the activity that is leaving.
+                // The new engine's asynchronous play() can run after the new activity
+                // became the selected owner but before the native attach hook binds it.
+                // Adopt it for the currently selected owner instead of leaving the host
+                // stuck in its buffering state until the user taps the screen.
+                record.owner = new WeakReference<>(obj3);
+                obj2 = obj3;
+                HookEntry.log("single player: adopted unbound engine for active owner=" + obj3.getClass().getSimpleName());
             }
             Object obj4 = this.currentEngine;
             if (obj4 != null) {

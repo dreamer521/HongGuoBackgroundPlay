@@ -155,7 +155,8 @@ HongGuoBackgroundPlay/
 │     └─ resources/META-INF/xposed/                 # module.prop / scope.list / java_init.list
 └─ analysis/
    ├─ AndroidManifest.decoded.xml                   # JADX 原始解码输出
-   └─ decompiler-fixes.patch                        # 相对 JADX 原始输出的全部修正
+   ├─ decompiler-fixes.patch                        # 相对 JADX 原始输出的全部修正
+   └─ issue-auto-next-spinner.log                   # 自动连播转圈问题的复现/修复日志（仅修复提交包含）
 ```
 
 > 完整的 JADX 1.5.7 原始输出（6.3 MB，含内嵌 Kotlin stdlib、libxposed service 等第三方反编译产物）仅保留在本地重建包中，未纳入 Git 仓库。
@@ -211,3 +212,67 @@ javac -encoding UTF-8 -source 17 -target 17 \
 - 听剧相关 hook 数量较多，其中 `ListenQuickEntry`、`ListenClearScreenParity.install`、`ListenVideoPositionParity`、`NativeTimerDiagnostics`、`SmallWindowDiagnostics` 在本版本 APK 中没有被 `HookEntry` 调用，属于随包携带但未接线的代码。
 - 源码重建保留了 JADX 的合成 lambda 方法名（如 `lambda$install$0`、`m1x921ce7d9`、`$$ExternalSyntheticLambda` 注释），不是作者原始命名。原始 APK 与重建源码未与作者原始工程比对；第 8 节的修复 APK 已在 MuMu 模拟器上按所述场景实测通过。
 - 反编译结果不保证与原始 Java 源码逐行一致；只能保证在给定依赖下可编译，并且上述关键修正经过了普通反编译与 fallback 字节码的双重核对。
+
+## 8. 已复现并修复：主界面自动跳到下一集后转圈
+
+### 现象与复现
+
+在 MuMu 模拟器（Android 15）中，宿主 `com.phoenix.read` 7.4.3.32（红果短剧，versionCode 74332），模块原版 1.1.12-multihost：
+
+1. 主界面推荐流正在播放“疯狂电影院”第 3 集；
+2. 本集自然结束后，宿主自动跳转到 `ShortSeriesActivity` 的下一集页面；
+3. 页面显示加载转圈、进度停在 0，必须点一下屏幕才恢复播放。
+
+### 根因
+
+模块为红果短剧启用了单播放器所有权保护（`PlaybackOwnerBinding` + `PlaybackOwnership`）。
+宿主在新页面中异步调用新 `TTVideoEngine.play()` 时，新引擎还没有被 `PlaybackOwnerBinding` 绑定到新的 `ShortSeriesActivity`，但此时：
+
+- `selectedOwner` 已经是 `ShortSeriesActivity`；
+- `currentEngine` 仍是主界面上一集使用过的旧引擎；
+- 新引擎 `ownerOf(engine) == null`。
+
+`PlaybackOwnership.acquire()` 因此返回 `unbound` 拒绝播放，`HookEntry` 的播放 Hook 直接 `return null`：
+
+```text
+single player: blocked unbound engine=TTVideoEngine@4f30e62
+```
+
+宿主的 `play()` 被拦截后不会收到播放开始事件，页面停留在缓冲状态，所以显示转圈。
+用户点屏幕时，宿主再次触发播放/重新绑定流程，此时引擎已经绑定到 `ShortSeriesActivity`，于是恢复：
+
+```text
+TTVideoEngine.pause invoked
+single player: previous engine paused engine=TTVideoEngine@d4ec1a2 muted=true
+TTVideoEngine.play invoked engine=TTVideoEngine@4f30e62 owner=ShortSeriesActivity@c219b73 decision=handoff
+```
+
+### 修复
+
+修改 `PlaybackOwnership.acquire()`：当新引擎 `owner == null`、`selectedOwner != null` 且当前引擎仍绑定在**另一个旧 Activity** 上时，不再以 `unbound` 拒绝，而是把新引擎认领给当前 `selectedOwner` 后按正常 `handoff` 处理；若当前引擎无 owner 或仍属于当前 `selectedOwner`，保持原来的拒绝逻辑。
+
+```java
+if (obj2 == null && obj3 != null && this.currentEngine != null) {
+    Object currentOwner = ownerOf(this.currentEngine);
+    if (currentOwner == null || currentOwner == obj3) {
+        return new Decision(false, null, "unbound");
+    }
+    record.owner = new WeakReference<>(obj3);
+    obj2 = obj3;
+    HookEntry.log("single player: adopted unbound engine for active owner="
+            + obj3.getClass().getSimpleName());
+}
+```
+
+修复后重新打包、签名并在模拟器安装。相同自动跳转流程在没有点击屏幕的情况下输出：
+
+```text
+single player: adopted unbound engine for active owner=ShortSeriesActivity
+TTVideoEngine.pause invoked
+single player: previous engine paused engine=TTVideoEngine@a0f3ec1 muted=true
+TTVideoEngine.play invoked engine=TTVideoEngine@2a764b6 owner=ShortSeriesActivity@651f9c3 decision=handoff
+```
+
+页面正常开始播放，不再转圈等待点击。该修复只影响红果短剧（phoenix）的单播放器路径；漫剧/番茄走 shared-host 分支，不经过 `PlaybackOwnership.acquire()`。
+
+> 发布文件：`release/HongGuoBackgroundPlay-1.1.12-multihost-unbound-fix.apk`。修复 APK 由反编译源码重新编译，使用调试签名（v2/v3），与原 APK 签名不同。覆盖安装前需卸载旧模块，随后在 LSPosed/Vector 中重新启用模块并勾选三个宿主作用域。该 APK 已在本机 MuMu 模拟器实测通过。

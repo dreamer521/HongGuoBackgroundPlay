@@ -1,0 +1,21 @@
+# 复现环境
+# 设备: MuMu 模拟器 emulator-5560 / 127.0.0.1:7555, Android 15
+# 宿主: com.phoenix.read 7.4.3.32 (versionCode 74332)
+# 模块: io.github.hongguo.backgroundplay 1.1.12-multihost (versionCode 31)
+
+# 原版模块：主界面推荐流自动跳到 ShortSeriesActivity 时，新引擎播放被拦截
+12-20 13:13:55.774  2287  2287 I HongGuoBackgroundPlay: io.github.hongguo.backgroundplay: single player: blocked unbound engine=TTVideoEngine@4f30e62
+12-20 13:13:55.853  2287  2287 I HongGuoBackgroundPlay: io.github.hongguo.backgroundplay: listen main UI video frame restored native inset=112
+# 此时页面停在新建的 ShortSeriesActivity，转圈，没有新的 TTVideoEngine.play 日志。
+
+# 点击屏幕后，宿主重新触发播放，此时新引擎已被绑定到 ShortSeriesActivity
+12-20 13:14:30.194  2287  2287 I HongGuoBackgroundPlay: io.github.hongguo.backgroundplay: TTVideoEngine.pause invoked
+12-20 13:14:30.194  2287  2287 I HongGuoBackgroundPlay: io.github.hongguo.backgroundplay: single player: previous engine paused engine=TTVideoEngine@d4ec1a2 muted=true
+12-20 13:14:30.194  2287  2287 I HongGuoBackgroundPlay: io.github.hongguo.backgroundplay: TTVideoEngine.play invoked engine=TTVideoEngine@4f30e62 owner=ShortSeriesActivity@c219b73 decision=handoff
+
+# 修复后（PlaybackOwnership.acquire 认领 unbound 新引擎），无点击自动过渡
+12-20 13:24:35.927  7376  7376 I HongGuoBackgroundPlay: io.github.hongguo.backgroundplay: single player: adopted unbound engine for active owner=ShortSeriesActivity
+12-20 13:24:35.927  7376  7376 I HongGuoBackgroundPlay: io.github.hongguo.backgroundplay: TTVideoEngine.pause invoked
+12-20 13:24:35.928  7376  7376 I HongGuoBackgroundPlay: io.github.hongguo.backgroundplay: single player: previous engine paused engine=TTVideoEngine@a0f3ec1 muted=true
+12-20 13:24:35.928  7376  7376 I HongGuoBackgroundPlay: io.github.hongguo.backgroundplay: TTVideoEngine.play invoked engine=TTVideoEngine@2a764b6 owner=ShortSeriesActivity@651f9c3 decision=handoff
+12-20 13:24:36.041  7376  7376 I HongGuoBackgroundPlay: io.github.hongguo.backgroundplay: listen main UI video frame restored native inset=112
