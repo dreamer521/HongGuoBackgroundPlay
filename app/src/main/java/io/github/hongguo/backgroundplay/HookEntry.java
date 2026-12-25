@@ -57,6 +57,9 @@ public final class HookEntry extends XposedModule {
     private static final AtomicBoolean inBackground = new AtomicBoolean(false);
     private static final AtomicBoolean foregroundLost = new AtomicBoolean(false);
     private static final AtomicBoolean explicitPlaybackCommand = new AtomicBoolean(false);
+    private static final AtomicBoolean needsForegroundRecovery = new AtomicBoolean(false);
+    private static final long USER_COMMAND_WINDOW_MS = 2500L;
+    private static volatile long userCommandUntil;
     private static final AtomicInteger startedActivities = new AtomicInteger(0);
     private static final PlaybackHandoff playbackHandoff = new PlaybackHandoff();
     private static final PlaybackOwnership playbackOwnership = new PlaybackOwnership();
@@ -75,7 +78,7 @@ public final class HookEntry extends XposedModule {
 
     public void onModuleLoaded(XposedModuleInterface.ModuleLoadedParam moduleLoadedParam) {
         instance = this;
-        log("module loaded version=1.1.12-multihost build=local process=" + moduleLoadedParam.getProcessName());
+        log("module loaded version=" + BuildConfig.VERSION_NAME + " build=" + BuildConfig.BUILD_ID + " process=" + moduleLoadedParam.getProcessName());
     }
 
     public void onPackageReady(XposedModuleInterface.PackageReadyParam packageReadyParam) {
@@ -197,9 +200,14 @@ public final class HookEntry extends XposedModule {
 
         @Override // android.app.Application.ActivityLifecycleCallbacks
         public void onActivityStarted(Activity activity) {
-            HookEntry.startedActivities.incrementAndGet();
+            int before = HookEntry.startedActivities.getAndIncrement();
+            boolean recover = HookEntry.needsForegroundRecovery.get() || HookEntry.inBackground.get();
             HookEntry.inBackground.set(false);
             HookEntry.foregroundLost.set(false);
+            if (HookEntry.isPlaybackActivity(activity) && (recover || before == 0)) {
+                HookEntry.recoverPlaybackState(activity, "activity-start");
+                HookEntry.needsForegroundRecovery.set(false);
+            }
             HookEntry.finishPlaybackHandoff(HookEntry.playbackHandoff.foreground(activity, false));
             HookEntry.sendHostState(activity, false);
             HookEntry.publishSession();
@@ -207,8 +215,13 @@ public final class HookEntry extends XposedModule {
 
         @Override // android.app.Application.ActivityLifecycleCallbacks
         public void onActivityResumed(Activity activity) {
+            boolean recover = HookEntry.needsForegroundRecovery.get() || HookEntry.inBackground.get();
             HookEntry.inBackground.set(false);
             HookEntry.foregroundLost.set(false);
+            if (HookEntry.isPlaybackActivity(activity) && recover) {
+                HookEntry.recoverPlaybackState(activity, "activity-resume");
+                HookEntry.needsForegroundRecovery.set(false);
+            }
             HookEntry.finishPlaybackHandoff(HookEntry.playbackHandoff.foreground(activity, true));
             HookEntry.sendHostState(activity, false);
             HookEntry.publishSession();
@@ -247,6 +260,7 @@ public final class HookEntry extends XposedModule {
         static /* synthetic */ void lambda$onActivityStopped$1(Activity activity) {
             if (HookEntry.startedActivities.get() == 0) {
                 HookEntry.inBackground.set(true);
+                HookEntry.needsForegroundRecovery.set(true);
                 if (!HookEntry.enabled.get()) {
                     HookEntry.pauseForDisabledBackground();
                 }
@@ -284,6 +298,11 @@ public final class HookEntry extends XposedModule {
                 log("module feature settings unavailable", e2);
             }
             if (!HostTargets.supportsListenParity(packageName)) {
+                try {
+                    HostNotificationHooks.install(this, application.getClassLoader());
+                } catch (LinkageError | RuntimeException e0) {
+                    log("shared notification command hooks unavailable", e0);
+                }
                 try {
                     HostSettingsEntry.install(this, application.getClassLoader(), application);
                 } catch (LinkageError | ReflectiveOperationException | RuntimeException e3) {
@@ -329,6 +348,11 @@ public final class HookEntry extends XposedModule {
                     ModuleFeatures.initialize(application);
                 } catch (LinkageError | RuntimeException e) {
                     log("module feature settings unavailable", e);
+                }
+                try {
+                    HostNotificationHooks.install(this, classLoader);
+                } catch (LinkageError | RuntimeException e0) {
+                    log("notification command hooks unavailable", e0);
                 }
                 try {
                     HostSettingsEntry.install(this, classLoader, application);
@@ -516,12 +540,14 @@ public final class HookEntry extends XposedModule {
                     return;
                 }
                 if (HookEntry.ACTION_NOTIFICATION_PLAY.equals(intent.getAction())) {
+                    HookEntry.markUserPlaybackCommand("module-notification-play");
                     HookEntry.invokeEngine("play");
                     boolean unused = HookEntry.playbackPlaying = true;
                     HookEntry.publishSession();
                     return;
                 }
                 if (HookEntry.ACTION_NOTIFICATION_PAUSE.equals(intent.getAction())) {
+                    HookEntry.markUserPlaybackCommand("module-notification-pause");
                     HookEntry.explicitPlaybackCommand.set(true);
                     try {
                         HookEntry.invokeEngine("pause");
@@ -545,6 +571,7 @@ public final class HookEntry extends XposedModule {
                 }
                 if ("android.intent.action.SCREEN_OFF".equals(intent.getAction())) {
                     HookEntry.inBackground.set(true);
+                    HookEntry.needsForegroundRecovery.set(true);
                     if (!HookEntry.enabled.get()) {
                         HookEntry.pauseForDisabledBackground();
                     }
@@ -612,6 +639,7 @@ public final class HookEntry extends XposedModule {
                 return null;
             }
             Object thisObject = chain.getThisObject();
+            boolean userCommand = isUserPlaybackCommand();
             Activity activityPlaybackOwnerScope = playbackOwnerScope();
             if (activityPlaybackOwnerScope != null && !isSelectedPlaybackOwner(activityPlaybackOwnerScope)) {
                 log("single player: blocked stale scoped play engine=" + engineId(thisObject));
@@ -625,15 +653,25 @@ public final class HookEntry extends XposedModule {
             }
             PlaybackOwnership playbackOwnership3 = playbackOwnership;
             PlaybackOwnership.Decision decisionAcquire = playbackOwnership3.acquire(thisObject);
+            if (!decisionAcquire.allowed && (userCommand || isForegroundStaleRecovery(decisionAcquire.reason))) {
+                PlaybackOwnership.Decision forced = playbackOwnership3.forceAcquire(thisObject);
+                if (forced.allowed) {
+                    log("single player: recovered " + decisionAcquire.reason + " as " + forced.reason + " engine=" + engineId(thisObject) + " userCommand=" + userCommand);
+                    decisionAcquire = forced;
+                }
+            }
             if (!decisionAcquire.allowed) {
                 setOwnershipVolume(thisObject, false);
                 log("single player: blocked " + decisionAcquire.reason + " engine=" + engineId(thisObject));
                 return null;
             }
             if (decisionAcquire.previous != null && !quiescePreviousEngine(decisionAcquire.previous)) {
-                playbackOwnership3.failedAcquire(thisObject, decisionAcquire.previous);
-                log("single player: handoff aborted; previous player did not pause");
-                return null;
+                if (!userCommand) {
+                    playbackOwnership3.failedAcquire(thisObject, decisionAcquire.previous);
+                    log("single player: handoff aborted; previous player did not pause");
+                    return null;
+                }
+                log("single player: user command continues after failed handoff pause engine=" + engineId(decisionAcquire.previous));
             }
             finishPlaybackHandoff(playbackHandoff.beforePlay(thisObject));
             videoEngine = thisObject;
@@ -657,12 +695,12 @@ public final class HookEntry extends XposedModule {
 
     static /* synthetic */ Object lambda$hookVideoEngine$5(XposedInterface.Chain chain) throws Throwable {
         Object thisObject = chain.getThisObject();
-        AtomicBoolean atomicBoolean = explicitPlaybackCommand;
-        if (!atomicBoolean.get() && !Boolean.TRUE.equals(completingHandoff.get()) && !ListenTimerParity.isTimerPause() && !ListenSmallWindowCloseParity.isNativeStop() && enabled.get() && inBackground.get() && thisObject == videoEngine && playbackPlaying) {
+        boolean userCommand = isUserPlaybackCommand();
+        if (!userCommand && !Boolean.TRUE.equals(completingHandoff.get()) && !ListenTimerParity.isTimerPause() && !ListenSmallWindowCloseParity.isNativeStop() && enabled.get() && inBackground.get() && thisObject == videoEngine && playbackPlaying) {
             log("deferred playback pause while background playback is enabled");
             return null;
         }
-        if (enabled.get() && !atomicBoolean.get() && !Boolean.TRUE.equals(completingHandoff.get()) && !ListenTimerParity.isTimerPause() && !ListenSmallWindowCloseParity.isNativeStop() && thisObject == videoEngine && playbackPlaying && playbackHandoff.deferPause(thisObject, SystemClock.elapsedRealtime())) {
+        if (enabled.get() && !userCommand && !Boolean.TRUE.equals(completingHandoff.get()) && !ListenTimerParity.isTimerPause() && !ListenSmallWindowCloseParity.isNativeStop() && thisObject == videoEngine && playbackPlaying && playbackHandoff.deferPause(thisObject, SystemClock.elapsedRealtime())) {
             log("deferred playback pause during activity transition");
             return null;
         }
@@ -686,6 +724,7 @@ public final class HookEntry extends XposedModule {
             jBeginRelease = playbackOwnership2.beginRelease(thisObject);
         }
         Object objProceed = chain.proceed();
+        boolean cleared = false;
         synchronized (obj) {
             if (playbackOwnership2.released(thisObject, jBeginRelease)) {
                 playbackHandoff.paused(thisObject);
@@ -693,8 +732,12 @@ public final class HookEntry extends XposedModule {
                 if (videoEngine == thisObject) {
                     videoEngine = null;
                     playbackPlaying = false;
+                    cleared = true;
                 }
             }
+        }
+        if (cleared) {
+            publishSession();
         }
         return objProceed;
     }
@@ -726,7 +769,7 @@ public final class HookEntry extends XposedModule {
 
     static /* synthetic */ Object lambda$hookSharedVideoEngine$8(XposedInterface.Chain chain) throws Throwable {
         Object thisObject = chain.getThisObject();
-        boolean z = explicitPlaybackCommand.get();
+        boolean z = isUserPlaybackCommand();
         boolean z2 = enabled.get();
         AtomicBoolean atomicBoolean = inBackground;
         boolean z3 = atomicBoolean.get() || foregroundLost.get();
@@ -765,7 +808,7 @@ public final class HookEntry extends XposedModule {
     }
 
     static /* synthetic */ Object lambda$hookSharedAudioTrack$9(String str, XposedInterface.Chain chain) throws Throwable {
-        if (enabled.get() && playbackPlaying && ((inBackground.get() || foregroundLost.get() || screenNotInteractive()) && !explicitPlaybackCommand.get())) {
+        if (enabled.get() && playbackPlaying && ((inBackground.get() || foregroundLost.get() || screenNotInteractive()) && !isUserPlaybackCommand())) {
             log("deferred shared-host AudioTrack." + str + " while background playback is enabled");
             return null;
         }
@@ -912,6 +955,61 @@ public final class HookEntry extends XposedModule {
         return selectedPlaybackOwner.get() == activity;
     }
 
+    static boolean hasLiveSelectedPlaybackOwner() {
+        Activity activity = selectedPlaybackOwner.get();
+        return activity != null && !activity.isFinishing() && !activity.isDestroyed();
+    }
+
+    static void adoptPlaybackOwner(Activity activity) {
+        if (activity == null) {
+            return;
+        }
+        synchronized (PLAYBACK_LOCK) {
+            playbackOwnership.activateOwner(activity);
+            selectedPlaybackOwner = new WeakReference<>(activity);
+        }
+    }
+
+    static void markUserPlaybackCommand(String source) {
+        userCommandUntil = SystemClock.elapsedRealtime() + USER_COMMAND_WINDOW_MS;
+        log("user playback command source=" + source);
+    }
+
+    static boolean isUserPlaybackCommand() {
+        return explicitPlaybackCommand.get() || SystemClock.elapsedRealtime() < userCommandUntil;
+    }
+
+    private static void recoverPlaybackState(Activity activity, String reason) {
+        Object previousEngine = videoEngine;
+        boolean activePlaying = false;
+        if (previousEngine != null) {
+            try {
+                Object state = previousEngine.getClass().getMethod("getPlaybackState", new Class[0]).invoke(previousEngine, new Object[0]);
+                activePlaying = state instanceof Number && ((Number) state).intValue() == 1;
+            } catch (Throwable th) {
+                log("foreground recovery: engine state unavailable engine=" + engineId(previousEngine) + " reason=" + th.getClass().getSimpleName());
+            }
+        }
+        synchronized (PLAYBACK_LOCK) {
+            playbackOwnership.resetForForeground(activity, activePlaying ? previousEngine : null);
+            playbackHandoff.reset();
+            PlaybackOwnerBinding.clearOwners();
+            selectedPlaybackOwner = new WeakReference<>(activity);
+            explicitPlaybackCommand.set(false);
+            userCommandUntil = 0L;
+            videoEngine = previousEngine;
+            playbackPlaying = activePlaying;
+        }
+        log("foreground recovery reason=" + reason + " engine=" + engineId(previousEngine) + " playing=" + activePlaying);
+    }
+
+    private static boolean isForegroundStaleRecovery(String reason) {
+        if (!"released".equals(reason) && !"retired".equals(reason) && !"unbound".equals(reason)) {
+            return false;
+        }
+        return enabled.get() && !inBackground.get() && !foregroundLost.get() && !screenNotInteractive() && !playbackPlaying;
+    }
+
     private static boolean isPlaybackActivity(Activity activity) {
         String name = activity.getClass().getName();
         return "com.dragon.read.pages.main.MainFragmentActivity".equals(name) || "com.dragon.read.component.shortvideo.impl.ShortSeriesActivity".equals(name) || "com.dragon.read.component.shortvideo.impl.fullscreen.ShortSeriesLandActivity".equals(name);
@@ -950,6 +1048,7 @@ public final class HookEntry extends XposedModule {
             mediaSession2.setCallback(new MediaSession.Callback() { // from class: io.github.hongguo.backgroundplay.HookEntry.3
                 @Override // android.media.session.MediaSession.Callback
                 public void onPlay() {
+                    HookEntry.markUserPlaybackCommand("module-media-session-play");
                     HookEntry.invokeEngine("play");
                     boolean unused = HookEntry.playbackPlaying = true;
                     HookEntry.publishSession();
@@ -957,6 +1056,7 @@ public final class HookEntry extends XposedModule {
 
                 @Override // android.media.session.MediaSession.Callback
                 public void onPause() {
+                    HookEntry.markUserPlaybackCommand("module-media-session-pause");
                     HookEntry.explicitPlaybackCommand.set(true);
                     try {
                         HookEntry.invokeEngine("pause");
@@ -993,7 +1093,7 @@ public final class HookEntry extends XposedModule {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static void publishSession() {
-        if (enabled.get() && videoEngine != null && (inBackground.get() || foregroundLost.get())) {
+        if (enabled.get() && videoEngine != null) {
             if (playbackPlaying) {
                 publishPlaying();
             } else {

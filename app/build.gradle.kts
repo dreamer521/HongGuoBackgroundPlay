@@ -10,8 +10,8 @@ android {
         applicationId = "io.github.hongguo.backgroundplay"
         minSdk = 26
         targetSdk = 28
-        versionCode = 31
-        versionName = "1.1.12-multihost"
+        versionCode = 32
+        versionName = "1.1.13-multihost"
     }
 
     buildFeatures {

@@ -59,6 +59,43 @@ final class PlaybackOwnership {
         }
     }
 
+    synchronized void resetForForeground(Object owner, Object activeEngine) {
+        this.engines.clear();
+        this.lastOwnerEngines.clear();
+        this.currentEngine = null;
+        this.selectedOwner = new WeakReference<>(owner);
+        this.nextGeneration++;
+        if (activeEngine != null) {
+            Record record = record(activeEngine);
+            record.owner = new WeakReference<>(owner);
+            this.currentEngine = activeEngine;
+            rememberOwnerEngine(activeEngine, owner);
+        }
+    }
+
+    synchronized Decision forceAcquire(Object obj) {
+        if (obj == null) {
+            return new Decision(false, null, "null-engine");
+        }
+        Record record = record(obj);
+        Object owner = this.selectedOwner.get();
+        if (owner != null) {
+            record.owner = new WeakReference<>(owner);
+        }
+        record.released = false;
+        record.retired = false;
+        Object previous = this.currentEngine;
+        if (previous == obj) {
+            return new Decision(true, null, "user-current");
+        }
+        if (previous != null) {
+            record(previous).retired = true;
+        }
+        this.currentEngine = obj;
+        rememberOwnerEngine(obj, record.owner.get());
+        return new Decision(true, previous, previous == null ? "user-first" : "user-handoff");
+    }
+
     synchronized void sourceChanged(Object obj, String str) {
         if (obj != null && str != null) {
             if (!str.isEmpty()) {

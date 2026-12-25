@@ -51,6 +51,13 @@ final class PlaybackHandoff {
         }
     }
 
+    synchronized void reset() {
+        this.leavingActivity = null;
+        this.deferredActivity = null;
+        this.deferredEngine = null;
+        this.protectionDeadline = 0L;
+    }
+
     private Object takeDeferredPause() {
         Object obj = this.deferredEngine;
         this.deferredEngine = null;

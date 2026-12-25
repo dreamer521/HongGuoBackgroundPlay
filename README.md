@@ -101,7 +101,7 @@ HongGuoBackgroundPlay/
 │  ├─ proguard-rules.pro
 │  └─ src/main/
 │     ├─ AndroidManifest.xml
-│     ├─ java/io/github/hongguo/backgroundplay/   # 36 个重建 Java 源文件
+│     ├─ java/io/github/hongguo/backgroundplay/   # 37 个重建 Java 源文件
 │     ├─ res/values/styles.xml
 │     ├─ res/xml/xposed_init.xml
 │     └─ resources/META-INF/xposed/                 # module.prop / scope.list / java_init.list
@@ -112,3 +112,18 @@ HongGuoBackgroundPlay/
 ```
 
 > 完整的 JADX 1.5.7 原始输出（6.3 MB，含内嵌 Kotlin stdlib、libxposed service 等第三方反编译产物）仅保留在本地重建包中，未纳入 Git 仓库。
+
+## 4. 更新记录
+
+### source-v2：自动转集后转圈修复
+
+- `PlaybackOwnership.acquire()` 在旧引擎仍绑定旧 Activity 时，将未绑定 owner 的新引擎认领给当前 Activity，并按 `handoff` 放行。
+- 对应日志与 APK 见 `analysis/issue-auto-next-spinner.log`、`release/HongGuoBackgroundPlay-1.1.12-multihost-unbound-fix.apk`。
+
+### source-v3：1.1.13-multihost
+
+- 媒体控制：`HookEntry.publishSession()` 在 `videoEngine != null` 时保持 MediaSession 激活（前台+后台），发布 `PLAYING/PAUSED` 与 `actions=518`，修复蓝牙耳机/系统媒体控制在后台有效、前台无效的问题。
+- 通知栏：新增 `HostNotificationHooks`，仅 Hook 宿主系列通知广播接收器，标记真正的通知动作为用户播放命令；移除过宽的宿主 MediaSession 回调 Hook 和调用栈判断，避免系统自动暂停被误判为用户命令而停掉宿主通知。
+- 省电/锁屏恢复：从后台、锁屏或省电冻结回到前台时，重置播放所有权、Handoff 与 Activity 绑定；保留 `videoEngine` 引用维持媒体会话，并通过 `TTVideoEngine.getPlaybackState()` 恢复播放状态。
+- 版本：`versionCode 32` / `1.1.13-multihost`；测试包 `release/HongGuoBackgroundPlay-1.1.13-multihost-fix.apk`，SHA-256 `7B140DE949B83380BD5CBF97A6F964489573120A6EC42717F2227A12A3F346FB`。
+- 验证日志：`analysis/issue-media-session-foreground.log`。

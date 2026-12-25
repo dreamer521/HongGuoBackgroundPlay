@@ -120,8 +120,11 @@ final class PlaybackOwnerBinding {
             activity = HookEntry.playbackOwnerScope();
         }
         if (activity != null && !HookEntry.isSelectedPlaybackOwner(activity)) {
-            HookEntry.log("single player: ignored inactive native attach owner=" + id(activity));
-            return null;
+            if (HookEntry.hasLiveSelectedPlaybackOwner()) {
+                HookEntry.log("single player: ignored inactive native attach owner=" + id(activity));
+                return null;
+            }
+            HookEntry.adoptPlaybackOwner(activity);
         }
         if (activity != null) {
             remember(thisObject, activity);
@@ -135,6 +138,10 @@ final class PlaybackOwnerBinding {
         } finally {
             HookEntry.leavePlaybackOwnerScope(activityEnterPlaybackOwnerScope);
         }
+    }
+
+    static synchronized void clearOwners() {
+        OWNERS.clear();
     }
 
     private static synchronized void remember(Object obj, Activity activity) {

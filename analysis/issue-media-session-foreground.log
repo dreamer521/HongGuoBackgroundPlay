@@ -1,0 +1,26 @@
+# 1.1.13 修复验证记录
+# 设备: MuMu 模拟器 (Android 15)
+# 宿主: com.phoenix.read 7.4.3.32 (versionCode 74332)
+# 模块: io.github.hongguo.backgroundplay 1.1.13-multihost (versionCode 32)
+
+# 1) 前台 MediaSession 保持激活，媒体按钮可控制播放器
+# dumpsys media_session（前台）
+Media button session is com.phoenix.read/HongGuoVideo/16
+active=true
+state=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=2417879, actions=518, custom actions=[], active item id=-1, error=null}
+
+# 媒体暂停/播放命令（前台）
+12-25 14:52:41.003  user playback command source=module-media-session-pause
+12-25 14:52:41.003  TTVideoEngine.pause invoked
+12-25 14:52:41.946  user playback command source=module-media-session-play
+12-25 14:52:41.947  TTVideoEngine.play invoked engine=TTVideoEngine@1e9ba06 owner=MainFragmentActivity@48f2fd4 decision=current
+
+# 2) 宿主系列通知广播被识别为用户命令，不再被后台暂停保护吞掉
+12-25 14:33:34.863  user playback command source=host-notification:com.dragon.read.action.series.notification.listen.mode.toggle
+
+# 3) 进程冻结/解冻后前台恢复所有权状态，播放器仍可继续
+12-25 14:41:51.461  foreground recovery reason=activity-start engine=TTVideoEngine@1b28ae2 playing=true
+
+# 4) 自动转集未绑定引擎认领修复（1.1.12 起保留）
+12-25 14:24:35.927  single player: adopted unbound engine for active owner=ShortSeriesActivity
+12-25 14:24:35.928  TTVideoEngine.play invoked ... owner=ShortSeriesActivity ... decision=handoff
